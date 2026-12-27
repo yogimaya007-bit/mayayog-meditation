@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মায়া যোগ মেডিটেশন | Mayayog Meditation Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            forest: '#1D3A34',
+            forestDark: '#132824',
+            gold: '#C9A25D',
+            goldLight: '#E8D5B0',
+            sage: '#EBF0EC',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif Bengali"', 'serif'],
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #FAF8F5; color: #1D3A34; font-family: 'Hind Siliguri', sans-serif; }
+    .breath-circle { transition: transform 4s ease-in-out; }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="font-serif text-xl font-bold text-forest">মায়া যোগ মেডিটেশন</a>
+      <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-forest/85">
+        <a href="#schedule" class="hover:text-gold">সময়সূচি</a>
+        <a href="#breathing" class="hover:text-gold">শ্বাস-প্রশ্বাস চর্চা</a>
+        <a href="#register" class="bg-forest text-cream px-5 py-2 rounded-full hover:bg-forestDark">রেজিস্ট্রেশন</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="py-20 px-5 text-center max-w-4xl mx-auto">
+    <span class="inline-block px-4 py-1.5 rounded-full bg-sage text-forest text-sm font-medium mb-6">বসুন্ধরা আবাসিক এলাকা, ঢাকা ও অনলাইন</span>
+    <h1 class="font-serif text-4xl md:text-6xl font-bold text-forest mb-6">মনের শান্তি ও <span class="text-gold">গভীর প্রশান্তির</span> সন্ধান</h1>
+    <p class="text-lg text-forest/80 max-w-2xl mx-auto mb-10">প্রতি শনিবার সন্ধ্যায় মেডিটেশন, ব্রিদিং টেকনিক ও মাইন্ডফুলনেস চর্চায় যুক্ত হোন।</p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="#register" class="px-8 py-3.5 rounded-full bg-forest text-cream font-medium text-lg">ক্লাসে নাম নিবন্ধন</a>
+      <a href="https://wa.me/8801677457555" target="_blank" rel="noopener noreferrer" class="px-8 py-3.5 rounded-full bg-[#25D366] text-white font-medium text-lg">WhatsApp: 01677457555</a>
+    </div>
+  </section>
+
+  <section id="schedule" class="py-16 px-5 bg-forest text-cream">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-serif text-3xl font-bold mb-4">সাপ্তাহিক ক্লাস সূচি</h2>
+      <p class="text-xl text-goldLight font-semibold">প্রতি শনিবার — সন্ধ্যা ৬:০০ থেকে ৭:১৫</p>
+      <p class="text-cream/80 mt-2">মোট ১ ঘণ্টা ১৫ মিনিট (১০ মি. ব্রিদিং, ৫০ মি. গাইডেড মেডিটেশন, ১৫ মি. প্রশ্নোত্তর)</p>
+    </div>
+  </section>
+
+  <section id="breathing" class="py-20 px-5 text-center max-w-xl mx-auto">
+    <h2 class="font-serif text-3xl font-bold text-forest mb-6">৪-৭-৮ শ্বাস-প্রশ্বাস চর্চা</h2>
+    <div class="flex justify-center mb-8">
+      <div id="breathCircle" class="breath-circle w-36 h-36 rounded-full bg-sage border-2 border-gold flex flex-col items-center justify-center">
+        <span id="breathLabel" class="font-serif text-lg font-bold text-forest">প্রস্তুত?</span>
+        <span id="breathCount" class="text-2xl font-bold text-gold"></span>
+      </div>
+    </div>
+    <button id="breathBtn" onclick="toggleBreathing()" class="px-8 py-3 rounded-full bg-forest text-cream font-medium">চর্চা শুরু করুন</button>
+  </section>
+
+  <section id="register" class="py-16 px-5 bg-sage/60">
+    <form onsubmit="handleSubmit(event)" class="max-w-lg mx-auto bg-cream p-8 rounded-3xl border border-forest/10 space-y-4">
+      <h2 class="font-serif text-2xl font-bold text-forest text-center">রেজিস্ট্রেশন</h2>
+      <input type="text" required placeholder="আপনার নাম" class="w-full px-4 py-3 rounded-xl border border-forest/20 bg-white" />
+      <input type="tel" required placeholder="WhatsApp নম্বর (01XXXXXXXXX)" class="w-full px-4 py-3 rounded-xl border border-forest/20 bg-white" />
+      <button type="submit" class="w-full py-3.5 rounded-xl bg-forest text-cream font-medium text-lg">নিবন্ধন করুন</button>
+      <p id="formMsg" class="hidden text-center text-sm text-green-800 bg-green-100 p-3 rounded-xl">ধন্যবাদ! আমরা WhatsApp (01677457555)-এ যোগাযোগ করব।</p>
+    </form>
+  </section>
+
+  <footer class="bg-forestDark text-cream/80 py-8 px-5 text-center text-sm">
+    <p class="font-serif text-gold text-lg">মায়া যোগ মেডিটেশন সেন্টার</p>
+    <p class="mt-1">প্রতি শনিবার সন্ধ্যা ৬:০০–৭:১৫ | WhatsApp: 01677457555</p>
+  </footer>
+
+  <a href="https://wa.me/8801677457555" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white px-4 py-3 rounded-full shadow-xl font-medium text-sm">
+    WhatsApp চ্যাট
+  </a>
+
+  <script>
+    let breathing = false, timer = null;
+    function toggleBreathing() {
+      const btn = document.getElementById('breathBtn'), label = document.getElementById('breathLabel'),
+            count = document.getElementById('breathCount'), circle = document.getElementById('breathCircle');
+      if (breathing) {
+        breathing = false; clearInterval(timer); btn.innerText = 'চর্চা শুরু করুন';
+        label.innerText = 'প্রস্তুত?'; count.innerText = ''; circle.style.transform = 'scale(1)'; return;
+      }
+      breathing = true; btn.innerText = 'বন্ধ করুন';
+      const phases = [
+        { name: 'শ্বাস নিন', sec: 4, scale: 'scale(1.3)' },
+        { name: 'ধরে রাখুন', sec: 7, scale: 'scale(1.3)' },
+        { name: 'ছেড়ে দিন', sec: 8, scale: 'scale(0.95)' },
+      ];
+      let p = 0, s = phases[0].sec;
+      const tick = () => { label.innerText = phases[p].name; count.innerText = s; circle.style.transform = phases[p].scale; };
+      tick();
+      timer = setInterval(() => { s--; if (s <= 0) { p = (p + 1) % phases.length; s = phases[p].sec; } tick(); }, 1000);
+    }
+    function handleSubmit(e) { e.preventDefault(); document.getElementById('formMsg').classList.remove('hidden'); e.target.reset(); }
+  </script>
+</body>
+</html>
